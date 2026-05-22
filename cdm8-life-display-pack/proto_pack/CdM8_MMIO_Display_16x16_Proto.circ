@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="2.7.1" version="1.0">
+  This file is intended to be loaded by Logisim (http://www.cburch.com/logisim/).
+
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Plexers" name="2"/>
+  <lib desc="#Arithmetic" name="3"/>
+  <lib desc="#Memory" name="4"/>
+  <lib desc="#I/O" name="5"/>
+  <lib desc="#Base" name="6"/>
+  <lib desc="file#CdM-8-mark5-banks.circ" name="7"/>
+
+  <main name="Main"/>
+
+  <options>
+    <a name="gateUndefined" val="ignore"/>
+    <a name="simlimit" val="1000"/>
+    <a name="simrand" val="0"/>
+  </options>
+
+  <mappings>
+    <tool lib="6" map="Button2" name="Menu Tool"/>
+    <tool lib="6" map="Button3" name="Menu Tool"/>
+    <tool lib="6" map="Ctrl Button1" name="Menu Tool"/>
+  </mappings>
+
+  <toolbar>
+    <tool lib="6" name="Poke Tool"/>
+    <tool lib="6" name="Edit Tool"/>
+    <tool lib="6" name="Text Tool"/>
+    <sep/>
+    <tool lib="0" name="Pin"/>
+    <tool lib="0" name="Pin"><a name="facing" val="west"/><a name="output" val="true"/></tool>
+  </toolbar>
+
+  <circuit name="Main">
+    <a name="circuit" val="Main"/>
+    <comp lib="6" loc="(120,40)" name="Text"><a name="text" val="CdM-8 + 16x16 display MMIO proto pack"/></comp>
+    <comp lib="6" loc="(120,70)" name="Text"><a name="text" val="Left: CPU reference from CdM-8-mark5-banks.circ  |  Middle: MMIO address map/proto  |  Right: direct 16x16 display panel"/></comp>
+    <comp lib="6" loc="(120,100)" name="Text"><a name="text" val="Open Address_Map, MMIO_Proto_Overview and Display_16x16_Panel next."/></comp>
+
+    <comp lib="7" loc="(220,320)" name="test0"/>
+    <comp loc="(760,260)" name="MMIO_Proto_Overview"/>
+    <comp loc="(1220,260)" name="Display_16x16_Panel"/>
+    <comp loc="(760,520)" name="Address_Map"/>
+
+    <comp lib="6" loc="(120,600)" name="Text"><a name="text" val="Important: this archive is the corrected proto/skeleton for the MMIO display path."/></comp>
+    <comp lib="6" loc="(120,630)" name="Text"><a name="text" val="The display side is explicit and usable for manual testing, but the final bus latch device still needs last-mile Logisim wiring."/></comp>
+  </circuit>
+
+  <circuit name="Address_Map">
+    <a name="circuit" val="Address_Map"/>
+    <comp lib="6" loc="(80,60)" name="Text"><a name="text" val="Chosen MMIO address map for the 16x16 display"/></comp>
+    <comp lib="6" loc="(80,100)" name="Text"><a name="text" val="0xF0  row index   (0..15)"/></comp>
+    <comp lib="6" loc="(80,130)" name="Text"><a name="text" val="0xF1  row low     (bits 7..0)"/></comp>
+    <comp lib="6" loc="(80,160)" name="Text"><a name="text" val="0xF2  row high    (bits 15..8)"/></comp>
+    <comp lib="6" loc="(80,190)" name="Text"><a name="text" val="0xF3  control     bit0=commit row, bit1=clear screen (planned)"/></comp>
+    <comp lib="6" loc="(80,240)" name="Text"><a name="text" val="Recommended flow from ASM:"/></comp>
+    <comp lib="6" loc="(100,270)" name="Text"><a name="text" val="1) write row number -> F0"/></comp>
+    <comp lib="6" loc="(100,300)" name="Text"><a name="text" val="2) write low byte   -> F1"/></comp>
+    <comp lib="6" loc="(100,330)" name="Text"><a name="text" val="3) write high byte  -> F2"/></comp>
+    <comp lib="6" loc="(100,360)" name="Text"><a name="text" val="4) write 0x01       -> F3 (commit)"/></comp>
+    <comp lib="6" loc="(80,420)" name="Text"><a name="text" val="The current .circ gives you the cleaned panel and the explicit protocol."/></comp>
+  </circuit>
+
+  <circuit name="MMIO_Proto_Overview">
+    <a name="circuit" val="MMIO_Proto_Overview"/>
+    <comp lib="6" loc="(60,40)" name="Text"><a name="text" val="MMIO display proto overview"/></comp>
+    <comp lib="6" loc="(60,80)" name="Text"><a name="text" val="This is the signal plan for the final latch device."/></comp>
+
+    <comp lib="0" loc="(120,170)" name="Pin"><a name="facing" val="east"/><a name="width" val="8"/><a name="label" val="IOdat"/><a name="labelloc" val="west"/></comp>
+    <comp lib="0" loc="(120,210)" name="Pin"><a name="facing" val="east"/><a name="width" val="8"/><a name="label" val="addr"/><a name="labelloc" val="west"/></comp>
+    <comp lib="0" loc="(120,250)" name="Pin"><a name="facing" val="east"/><a name="label" val="IOsel"/><a name="labelloc" val="west"/></comp>
+    <comp lib="0" loc="(120,290)" name="Pin"><a name="facing" val="east"/><a name="label" val="WRITE"/><a name="labelloc" val="west"/></comp>
+    <comp lib="0" loc="(120,330)" name="Pin"><a name="facing" val="east"/><a name="label" val="clk"/><a name="labelloc" val="west"/></comp>
+    <comp lib="0" loc="(120,370)" name="Pin"><a name="facing" val="east"/><a name="label" val="reset"/><a name="labelloc" val="west"/></comp>
+
+    <comp lib="6" loc="(300,150)" name="Text"><a name="text" val="Planned internal state:"/></comp>
+    <comp lib="6" loc="(320,180)" name="Text"><a name="text" val="row_index register (8-bit)  &lt;- write to 0xF0"/></comp>
+    <comp lib="6" loc="(320,210)" name="Text"><a name="text" val="row_lo register    (8-bit)  &lt;- write to 0xF1"/></comp>
+    <comp lib="6" loc="(320,240)" name="Text"><a name="text" val="row_hi register    (8-bit)  &lt;- write to 0xF2"/></comp>
+    <comp lib="6" loc="(320,270)" name="Text"><a name="text" val="control decode                &lt;- write to 0xF3"/></comp>
+    <comp lib="6" loc="(320,310)" name="Text"><a name="text" val="commit(row_index, row_hi:row_lo) -> 16 row latches -> DotMatrix 16x16"/></comp>
+
+    <comp lib="6" loc="(60,440)" name="Text"><a name="text" val="This circuit is intentionally a protocol view, not a fake already-working bus latch."/></comp>
+    <comp lib="6" loc="(60,470)" name="Text"><a name="text" val="Use it with the direct panel and the ASM stub in the same archive."/></comp>
+  </circuit>
+
+  <circuit name="Display_16x16_Panel">
+    <a name="circuit" val="Display_16x16_Panel"/>
+    <comp lib="6" loc="(80,40)" name="Text"><a name="text" val="Direct 16x16 panel for manual testing"/></comp>
+    <comp lib="6" loc="(80,70)" name="Text"><a name="text" val="Each row pin is 16-bit. Poke row0..row15 to test patterns immediately."/></comp>
+
+    <wire from="(240,120)" to="(460,120)"/>
+    <comp lib="0" loc="(240,120)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row0"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,140)" to="(460,140)"/>
+    <comp lib="0" loc="(240,140)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row1"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,160)" to="(460,160)"/>
+    <comp lib="0" loc="(240,160)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row2"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,180)" to="(460,180)"/>
+    <comp lib="0" loc="(240,180)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row3"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,200)" to="(460,200)"/>
+    <comp lib="0" loc="(240,200)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row4"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,220)" to="(460,220)"/>
+    <comp lib="0" loc="(240,220)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row5"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,240)" to="(460,240)"/>
+    <comp lib="0" loc="(240,240)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row6"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,260)" to="(460,260)"/>
+    <comp lib="0" loc="(240,260)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row7"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,280)" to="(460,280)"/>
+    <comp lib="0" loc="(240,280)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row8"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,300)" to="(460,300)"/>
+    <comp lib="0" loc="(240,300)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row9"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,320)" to="(460,320)"/>
+    <comp lib="0" loc="(240,320)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row10"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,340)" to="(460,340)"/>
+    <comp lib="0" loc="(240,340)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row11"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,360)" to="(460,360)"/>
+    <comp lib="0" loc="(240,360)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row12"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,380)" to="(460,380)"/>
+    <comp lib="0" loc="(240,380)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row13"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,400)" to="(460,400)"/>
+    <comp lib="0" loc="(240,400)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row14"/><a name="labelloc" val="west"/></comp>
+    <wire from="(240,420)" to="(460,420)"/>
+    <comp lib="0" loc="(240,420)" name="Pin"><a name="facing" val="east"/><a name="width" val="16"/><a name="label" val="row15"/><a name="labelloc" val="west"/></comp>
+
+    <comp lib="5" loc="(460,120)" name="DotMatrix"><a name="inputtype" val="row"/><a name="matrixcols" val="16"/><a name="matrixrows" val="16"/></comp>
+  </circuit>
+</project>

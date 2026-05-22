@@ -1,0 +1,1 @@
+Command '['python', '/mnt/data/cdm8_final_best_effort_pack/CocoIDE-V1.91/cocas.py', '/tmp/cocoasm_3bd_y39g/life_display_demo.asm']' returned non-zero exit status 255.

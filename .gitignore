@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.autosave
+*.tmp
+*.log
+*.zip
+*.rar
+*.7z
+__MACOSX/
+.vscode/
